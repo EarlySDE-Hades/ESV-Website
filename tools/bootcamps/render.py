@@ -33,7 +33,14 @@ def render():
               {site}
             </div>
           </li>''')
+    # Campus partners: the home page's strip and partner dialog, copied as they are (one source: index.html).
+    # Each logo keeps the partner's id so old links like bootcamps#nmims still land on it.
+    strip = re.search(r'    <section class="section campus" id="team"[\s\S]*?\n    </section>', index).group(0)
+    strip = (strip.replace('id="team"', 'id="campus-partners"', 1).replace('data-scope="#team"', 'data-scope="#campus-partners"')
+                  .replace('href="#team"', 'href="#campus-partners"').replace('href="#perspectives" data-co-jump', 'href="perspectives"'))
+    strip = re.sub(r'<li class="company"><button class="company__mark" type="button" aria-haspopup="dialog" data-company="([\w-]+)"',
+                   r'<li class="company" id="\1"><button class="company__mark" type="button" aria-haspopup="dialog" data-company="\1"', strip)
     # the same logo cards as About's "On campus" section
     about = (ROOT / "tools/about/main.html").read_text(encoding="utf-8")
     campus = re.search(r'        <ul class="campus-grid"[\s\S]*?</ul>', about).group(0)
-    return {"{{CAMPUS}}": campus, "{{PARTNERS}}": "\n".join(rows), "{{PARTNER_COUNT}}": str(len(partners))}
+    return {"{{CAMPUS}}": campus, "{{PARTNERS}}": "\n".join(rows), "{{PARTNER_STRIP}}": strip, "{{PARTNER_COUNT}}": str(len(partners))}

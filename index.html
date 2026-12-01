@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sorts+Mill+Goudy:ital@0;1&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=75424e123f" />
+  <link rel="stylesheet" href="css/styles.css?v=acf94806f2" />
 
   <!-- Enables JS-only states (scroll reveals) without hiding content when JS is unavailable -->
   <script>document.documentElement.classList.add('js');</script>
@@ -91,7 +91,7 @@
             <div class="nav-menu__panel" id="perspectives-menu">
               <ul class="nav-thread">
                 <li><a href="perspectives">Our Perspectives</a></li>
-                <li><a href="press">Our Press</a></li>
+                <li><a href="press">Us in the News</a></li>
                 <li><a href="tools">Tools</a></li>
               </ul>
             </div>
@@ -143,7 +143,7 @@
           <li class="mobile-menu__sub"><a href="#services">Services</a></li>
           <li><a href="portfolio">Our Portfolio</a></li>
           <li><a href="perspectives">Perspectives</a></li>
-          <li class="mobile-menu__sub"><a href="press">Our Press</a></li>
+          <li class="mobile-menu__sub"><a href="press">Us in the News</a></li>
           <li class="mobile-menu__sub"><a href="tools">Tools</a></li>
           <li><a href="events">Events</a></li>
           <li><a href="bootcamps">Bootcamps</a></li>
@@ -254,16 +254,18 @@
         <li class="persp-card persp-card--photo-left" style="--panel:var(--crema)">
           <div class="persp-card__photo"><img src="assets/perspectives/deal-table.webp" alt="" style="object-position:22% 30%" decoding="async" /></div>
           <div class="persp-card__text">
-            <h2 class="persp-card__title">From the deal table.</h2>
+            <h2 class="persp-card__title">From the deal table:</h2>
             <p class="persp-card__body">Fundraising playbooks, founder stories and our work across India’s startup ecosystem.</p>
           </div>
+          <a class="persp-card__go" href="perspectives#deal-table" aria-label="Read From the deal table in Our Perspectives"><span><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </li>
         <li class="persp-card persp-card--photo-right" style="--panel:var(--sand)">
           <div class="persp-card__photo"><img src="assets/perspectives/founder-stories-skill-titans.webp" alt="" style="object-position:50% 50%" decoding="async" /></div>
           <div class="persp-card__text">
-            <h2 class="persp-card__title">Founder Stories:<br />Founders on what raising capital really looked like.</h2>
+            <h2 class="persp-card__title">Founder Stories:<br />Founders on what raising capital really looked like:</h2>
             <p class="persp-card__body">Finance for the Fundraising-Curious: Round structures, valuations and term sheets, explained simply.</p>
           </div>
+          <a class="persp-card__go" href="perspectives#founder-stories" aria-label="Read Founder Stories in Our Perspectives"><span><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </li>
         <li class="persp-card persp-card--photo-left" style="--panel:var(--golden-glow)">
           <div class="persp-card__photo"><img src="assets/perspectives/mit-wpu.webp" alt="" style="object-position:30% 45%" decoding="async" /></div>
@@ -271,6 +273,7 @@
             <h2 class="persp-card__title">MIT World Peace University, Pune</h2>
             <p class="persp-card__body">A founder-readiness programme for 4,000+ students covering business planning, pitch decks, financial projections and valuations.</p>
           </div>
+          <a class="persp-card__go" href="perspectives#campus" aria-label="Read On campus in Our Perspectives"><span><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </li>
         <li class="persp-card persp-card--photo-right" style="--panel:var(--bronze)">
           <div class="persp-card__photo"><img src="assets/perspectives/skill-titans.webp" alt="" style="object-position:50% 35%" decoding="async" /></div>
@@ -285,6 +288,7 @@
             <h2 class="persp-card__title">Podcasts</h2>
             <p class="persp-card__body">Entrepreneurship Unplugged with Suresh Menon. Grit, Guts &amp; Gumption: Monica Gupta’s journey as an entrepreneur.</p>
           </div>
+          <a class="persp-card__go" href="perspectives#podcasts" aria-label="Read Podcasts in Our Perspectives"><span><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </li>
         </ol>
       </div>
@@ -356,7 +360,6 @@
           </section>
           <div class="co-dialog__actions">
             <a class="btn" href="#team" data-co-page>View partner page</a>
-            <a class="btn btn--ghost" href="#team" data-co-jump>All campus partners</a>
           </div>
         </div>
       </dialog>
@@ -497,7 +500,6 @@
           </section>
           <div class="co-dialog__actions">
             <a class="btn" href="#portfolio" data-co-page>View company page</a>
-            <a class="btn btn--ghost" href="portfolio">All portfolio companies</a>
           </div>
         </div>
       </dialog>
@@ -894,12 +896,12 @@
       </nav>
       <p class="site-footer__legal">
         <span>© <span data-year>2026</span> Earlyseed Ventures</span>
-        <span>Powered by <a href="https://arboreallabs.com/" target="_blank" rel="noopener">Arboreal Labs<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+        <span>Powered by <a href="https://arboreallabs.com/" target="_blank" rel="noopener">Arboreal Labs<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://www.hereafter.co.in/" target="_blank" rel="noopener">Hereafter<span class="visually-hidden"> (opens in a new tab)</span></a></span>
         <a href="https://www.linkedin.com/company/earlyseed-ventures" target="_blank" rel="noopener">LinkedIn</a>
       </p>
     </div>
   </footer>
 
-  <script src="js/main.js?v=345cc8bf51" defer></script>
+  <script src="js/main.js?v=1c5906e78d" defer></script>
 </body>
 </html>

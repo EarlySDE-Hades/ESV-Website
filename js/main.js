@@ -381,7 +381,7 @@
     { title: 'Pre-money and post-money valuation calculator', section: 'Tools', href: 'tool-valuation-calculator' },
     { title: 'Dilution simulator: cap table over rounds', section: 'Tools', href: 'tool-dilution-simulator' },
     { title: 'Runway calculator: burn and months left', section: 'Tools', href: 'tool-runway-calculator' },
-    { title: 'Us in the News: press coverage', section: 'Our Press', href: 'press' },
+    { title: 'Us in the News: press coverage', section: 'Us in the News', href: 'press' },
     { title: 'Our portfolio: all companies', section: 'Portfolio', href: 'portfolio' },
     { title: 'Bootcamps: founder bootcamps on campus', section: 'Bootcamps', href: 'bootcamps' },
     { title: 'Careers: life at Earlyseed', section: 'Careers', href: 'careers' },

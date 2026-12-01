@@ -33,7 +33,7 @@ TITLES = {
 # breadcrumb: the page's own name, and its parent page if it isn't directly under Home
 CRUMBS = {
     "about.html": ("About", None), "team.html": ("Team", None), "portfolio.html": ("Our Portfolio", None),
-    "perspectives.html": ("Our Perspectives", None), "press.html": ("Our Press", None), "bootcamps.html": ("Bootcamps", None),
+    "perspectives.html": ("Our Perspectives", None), "press.html": ("Us in the News", None), "bootcamps.html": ("Bootcamps", None),
     "events.html": ("Events", None), "event-seed-to-success.html": ("From seed to success", "events.html"), "prologue.html": ("Prologue", None), "invest.html": ("Invest with us", None), "careers.html": ("Careers", None),
     "tools.html": ("Tools", "perspectives.html"),
 }
