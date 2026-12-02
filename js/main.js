@@ -370,7 +370,7 @@
     { title: 'Prologue: pitch deck review and build, financial models', section: 'Prologue', href: 'prologue#pl-services' },
     { title: 'Fundraise Readiness Package', section: 'Prologue', href: 'prologue#pl-services' },
     { title: 'Founders’ Bootcamp', section: 'Prologue', href: 'prologue#pl-services' },
-    { title: 'Pre-funding: data room, consultancy', section: 'Prologue', href: '#prologue' },
+    { title: 'Pre-funding: data room, consultancy', section: 'Prologue', href: 'prologue' },
     { title: 'Our Perspectives: articles', section: 'Perspectives', href: 'perspectives' },
     { title: 'From the deal table', section: 'Perspectives', href: 'perspectives#deal-table' },
     { title: 'Founder Stories', section: 'Perspectives', href: 'perspectives#founder-stories' },

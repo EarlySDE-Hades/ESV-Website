@@ -605,7 +605,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   box-shadow: inset 0 0 0 1px rgba(203, 140, 124, 0.45);    /* hairline in golden glow */
 }
 .svc-group__head { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.svc-group__icon { width: 64px; height: 64px; object-fit: contain; }
+.svc-group__icon { width: auto; height: 72px; object-fit: contain; }   /* the bulb is tall, the wings wide: same height, own width */
 .svc-group__head h3 { font: 400 0.9375rem/1.3 var(--font-sans); }
 
 .svc-cards {
@@ -646,7 +646,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .svc-card:hover .svc-card__more { transform: rotate(90deg); background: rgba(255, 255, 255, 0.55); }
   .svc-card:active { transform: translateY(-1px) scale(0.97); }
 }
-.svc-group > .btn { margin-top: auto; }             /* buttons line up across both panels */
+.svc-group > .btn { margin-top: auto; }
+/* For Founders*: the asterisk points to Prologue, Earlyseed's pre-funding arm (links to the Prologue page) */
+.svc-note { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 4px; row-gap: 4px; align-self: start; justify-self: start; margin: -8px 0 0 4px; color: var(--ink); }   /* under the Founders box, outside it */
+@media (max-width: 960px) { .svc-note { grid-row: auto; order: 1; } #for-investors { order: 2; } }
+.svc-note__star { font: 500 1.125rem/1 var(--font-sans); }
+.svc-note img { width: 84px; height: auto; }
+.svc-note__text { grid-column: 2; font: 400 0.8125rem/1.3 var(--font-sans); color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .svc-note:hover .svc-note__text { color: #4B38D8; text-decoration: underline; text-underline-offset: 3px; } }             /* buttons line up across both panels */
 
 /* ---------- Detail dialog ---------- */
 html:has(.svc-dialog[open]) { overflow: hidden; }
@@ -847,7 +854,7 @@ html:has(.svc-dialog[open]) { overflow: hidden; }
   :root { --ink-3: #3A3533; --rule: #A5675A; --pill-bg: #C9C2F5; --tile-edge: #2A120C; }
   .card { box-shadow: 0 0 0 1.5px #555; }
   .btn { box-shadow: 0 0 0 1.5px var(--purple); }
-  .stat dd, .stat dt { color: #8A4B3C; }
+  .stat dd, .stat dt, .pf-stats dd, .pf-stats dt { color: #8A4B3C; }
   .site-header.is-scrolled::before { background: var(--fair); }
   .site-header.is-scrolled { border-bottom: 1px solid #555; }
 }
@@ -1039,7 +1046,6 @@ main > section:not(.hero) { position: relative; z-index: 1; }
    (paper #FCFCFB, ink #1B2340, blue #4361EE, teal #2FA6B0, mint #4BE0B0, orange #EE6C3B; set in the site's Inter)
    ========================================================================== */
 .prologue { padding-bottom: clamp(96px, 12vw, 160px); }
-.services { padding-bottom: 0; }
 .prologue .container { max-width: calc(1240px + var(--gutter) * 2); }
 .prologue__panel, .pl-dialog {
   --pl-ink: #1B2340; --pl-paper: #FCFCFB; --pl-muted: #6B7280; --pl-line: #E7E7E2; --pl-wash: #F1F1EC;
@@ -2183,11 +2189,11 @@ html:not(.js) .st-cover { display: none; }
 .pf-head { padding: clamp(36px, 6vw, 88px) 0 clamp(24px, 3vw, 40px); }
 .pf-head__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .pf-head__title { margin-top: 12px; font: 400 clamp(2.5rem, 6vw, 4.5rem)/1.05 var(--font-serif); letter-spacing: -0.02em; text-wrap: balance; }
-.pf-head__sub { max-width: 52ch; margin-top: 18px; font: 400 clamp(1.0625rem, 1.5vw, 1.1875rem)/1.55 var(--font-serif); color: var(--ink-2); }
+.pf-head__sub { max-width: 52ch; margin-top: 18px; font: 400 clamp(1.0625rem, 1.5vw, 1.1875rem)/1.55 var(--font-sans); color: var(--ink-2); }
 .pf-stats { display: flex; justify-content: center; gap: clamp(28px, 6vw, 72px); margin-top: clamp(28px, 4vw, 40px); padding-top: clamp(20px, 3vw, 28px); border-top: 1px solid var(--rule); }
 .pf-stats div { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
-.pf-stats dd { margin: 0; font: 600 clamp(2rem, 3.6vw, 2.75rem)/1 var(--font-display-num); color: #9A5B4C; }
-.pf-stats dt { font: 500 0.75rem/1.2 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.pf-stats dd { margin: 0; font: 400 clamp(1.75rem, 2.6vw, 2.125rem)/1 var(--font-display-num); letter-spacing: -0.01em; font-variant-numeric: lining-nums; color: #A8624F; }   /* = home .stat dd */
+.pf-stats dt { font: 400 1.0625rem/1.33 var(--font-sans); color: #9A5B4C; }   /* = home .stat dt */
 
 .pf-list { padding: clamp(16px, 3vw, 32px) 0 clamp(80px, 10vw, 128px); }
 .pf-list__inner { max-width: calc(1500px + var(--gutter) * 2); }
@@ -2224,7 +2230,7 @@ html:not(.js) .st-cover { display: none; }
 .pf-card[hidden] { display: none; }
 .pf-card__link { display: block; color: var(--ink); }
 .pf-card__media {
-  display: block; aspect-ratio: 1; overflow: hidden; border-radius: 0; background: var(--surface);
+  display: block; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: var(--surface);
   box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.04), 0 14px 30px -24px rgba(40, 30, 25, 0.35);
   transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
 }
@@ -2280,12 +2286,12 @@ html:not(.js) .st-cover { display: none; }
 .co-plate img { width: calc(var(--w) * var(--plate, 1)); height: auto; }
 .co-plate__name { padding: 0 20px; font: 400 1.875rem/1.1 var(--font-serif); letter-spacing: -0.015em; text-align: center; color: var(--ink); }
 .co-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); margin-top: clamp(84px, 8vw, 108px); align-items: start; }
-.co-desc { font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.75 var(--font-sans); color: var(--ink); text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word; }
+.co-desc { font: 400 clamp(1.0625rem, 1.4vw, 1.1875rem)/1.75 var(--font-sans); color: var(--ink); text-align: left; text-wrap: pretty; -webkit-hyphens: none; hyphens: none; overflow-wrap: normal; word-break: normal; }   /* left-aligned; words never split with a hyphen */
 .co-people { margin-bottom: 36px; }
 .co-people__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px 20px; margin-top: 18px; }
 .co-people__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .co-person__face { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 0; background: var(--pill-bg); }
-.co-person__face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.co-person__face img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); }   /* founders in black and white */
 .co-person__initials { font: 400 2.75rem/1 var(--font-serif); color: var(--sx-ink); }
 .co-person strong { display: block; margin-top: 12px; font: 600 1rem/1.3 var(--font-sans); color: var(--ink); text-wrap: balance; }
 .co-person small { display: block; margin-top: 3px; font: 400 0.875rem/1.4 var(--font-sans); color: #57504C; text-wrap: pretty; }
@@ -2296,8 +2302,11 @@ html:not(.js) .st-cover { display: none; }
 .co-site:hover, .co-site:focus-visible { text-decoration-color: currentColor; }
 .co-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px 40px; }
 .co-label { font: 400 1.375rem/1.2 var(--font-serif); color: var(--sx-ink); }
-.co-facts ul { margin-top: 18px; display: grid; gap: 6px; }
-.co-facts li { font: 400 clamp(1rem, 1.4vw, 1.125rem)/1.6 var(--font-sans); color: var(--ink); }
+.co-facts ul { margin-top: 18px; display: grid; gap: 10px; }
+.nobr { white-space: nowrap; }
+.co-facts__bullets { list-style: disc; padding-left: 1.15em; }   /* Milestones: a bullet per point */
+.co-facts__bullets li::marker { color: var(--sx-ink, #4B38D8); }   /* hyphenated words stay on one line */
+.co-facts li { font: 400 clamp(1rem, 1.4vw, 1.125rem)/1.3 var(--font-sans); color: var(--ink); }   /* tight leading; items still spaced by the list gap */
 .co-media { margin-top: clamp(40px, 6vw, 56px); padding-top: clamp(32px, 4vw, 44px); border-top: 2px solid rgba(17, 17, 17, 0.45); }
 .co-media__grid { display: grid; gap: 22px; margin-top: 28px; }
 .co-media__grid--3 { grid-template-columns: minmax(0, 2.07fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
@@ -2753,6 +2762,7 @@ html:not(.js) .st-cover { display: none; }
 /* ---------- Every series ---------- */
 .pv-all { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(80px, 10vw, 120px); }
 .pv-all .ab-title { text-align: center; }
+.pv-all__badge { margin-inline: auto; }   /* the magnifier, centred over Browse by series */
 .pv-list { margin-top: clamp(28px, 4vw, 48px); border-top: 1.5px solid var(--purple); }
 .pv-series { border-bottom: 1.5px solid var(--purple); scroll-margin-top: 110px; }
 .pv-series summary { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 24px; align-items: center; gap: 16px; min-height: 92px; padding: 18px 0; list-style: none; cursor: pointer; }
@@ -2838,25 +2848,24 @@ html:not(.js) .st-cover { display: none; }
     radial-gradient(50% 36% at 74% 24%, rgba(255, 255, 255, 0.075), transparent 70%),
     radial-gradient(60% 30% at 22% 82%, rgba(255, 255, 255, 0.06), transparent 70%),
     linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, 0.035) 46%, transparent 58%),
-    #231B4A;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 10px 34px rgba(0, 0, 0, 0.42), 0 30px 60px -34px rgba(40, 28, 90, 0.7);
+    #1E3A2C;   /* dark green slate */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 10px 34px rgba(0, 0, 0, 0.42), 0 30px 60px -34px rgba(20, 40, 28, 0.7);
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M4 28l3-9L22 4l6 6L13 25z' fill='white' stroke='%23231B4A' stroke-width='1.500'/%3E%3C/svg%3E") 4 28, crosshair;
 }
 .board__face.is-armed { touch-action: none; }
-.board__copy { position: relative; z-index: 1; }
-.board__eyebrow { font: 400 1.25rem/1.2 var(--font-serif); color: #CEAAFD; }
-.board__title { margin-top: 12px; font: 400 clamp(2.5rem, 5vw, 4.25rem)/1.02 var(--font-serif); letter-spacing: -0.02em; text-wrap: balance; filter: url(#chalk); }
+.board__copy { position: relative; z-index: 1; align-self: stretch; display: flex; flex-direction: column; }   /* title at the top of the board, buttons at the bottom */
+.board__eyebrow { font: 400 var(--fs-header)/1.05 var(--font-serif); letter-spacing: -0.02em; color: #CEAAFD; }   /* "Bootcamps": the page title, header size */
+.board__title { margin-top: 14px; font: 400 var(--fs-subhead)/1.2 var(--font-serif); letter-spacing: -0.02em; text-wrap: balance; filter: url(#chalk); }
 .board__lede { max-width: 36ch; margin-top: 20px; font: 400 clamp(1.0625rem, 1.5vw, 1.25rem)/1.5 var(--font-serif); color: #E7DEFA; text-wrap: pretty; }
-.board__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.board__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; padding-top: 28px; }
 .board__link { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.125rem/1.2 var(--font-serif); text-decoration: underline; text-decoration-color: rgba(206, 170, 253, 0.7); text-underline-offset: 6px; }
 .board__face a { cursor: pointer; }
 .board__face :focus-visible { outline-color: #F2B544; }
 .board__sketch { width: 100%; height: auto; overflow: visible; }
-.ck { fill: none; stroke: #F6F1FF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ck { fill: none; stroke: #F6F1FF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .ck--lilac { stroke: #CEAAFD; } .ck--amber { stroke: #F2B544; }
 .ck-t { fill: #F6F1FF; font: 400 27px/1 var(--font-serif); text-anchor: middle; }
-.ck-group { filter: url(#chalk); }
-.js .board.is-live .ck-group { filter: none; }                     /* the texture goes on once the drawing is done */
+.ck-group { filter: url(#chalk-speck); }   /* scattered, uneven specks: the same chalk visitors draw with (js chalkLine) */
 .js .board:not(.is-drawn) .ck { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; }
 .js .board:not(.is-drawn) .ck-t { opacity: 0; }
 .js .board.is-live .ck { stroke-dasharray: 1 1.02; animation: ck-draw var(--t) cubic-bezier(0.5, 0.1, 0.4, 1) var(--d) both; }
@@ -2935,7 +2944,7 @@ html:not(.js) .st-cover { display: none; }
 .bc-note { margin-top: 32px; text-align: center; font: 400 0.875rem/1.5 var(--font-sans); color: var(--ink-3); }
 .bc-notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); margin-top: clamp(40px, 5vw, 64px); }
 .bc-sticky { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 270px; padding: 30px 22px 22px; background: var(--c, #CEAAFD); color: #20163F; box-shadow: 0 1px 2px rgba(40, 28, 60, 0.14), 0 22px 26px -20px rgba(40, 28, 60, 0.55); }
-.bc-sticky:nth-child(2) { --c: #F3D9A4; } .bc-sticky:nth-child(3) { --c: #E5B4A6; } .bc-sticky:nth-child(4) { --c: #DCD3F3; }
+.bc-sticky:nth-child(2) { --c: #D5AE8F; } .bc-sticky:nth-child(3) { --c: #E5B4A6; } .bc-sticky:nth-child(4) { --c: #DCD3F3; }
 .js .bc-sticky[data-reveal].is-in:nth-child(odd) { transform: rotate(-1.6deg); } .js .bc-sticky[data-reveal].is-in:nth-child(even) { transform: rotate(1.3deg); }
 .bc-sticky blockquote { margin: 0; font: 400 1.25rem/1.36 var(--font-serif); text-wrap: pretty; }
 .bc-sticky p { font: 500 0.875rem/1.4 var(--font-sans); }
@@ -3651,3 +3660,76 @@ a.person__card { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .js .hb .hb__track i, .js .wf .wf__grid i, .ck__ring .ck__arc, .trl__steps i { transition: none !important; }
 }
+
+/* ==========================================================================
+   Type scale — four sizes, taken from the home page, used on every page.
+   Header 50 · Sub head 30 · Caption 20 · Note 11 (px at desktop; headers and
+   sub heads ease down on small screens). Body text, buttons, menus, forms and
+   the drawn illustrations (book, newspaper, chalkboard, diagrams, Prologue's
+   own page) keep their own sizes.
+   ========================================================================== */
+:root {
+  --fs-header: clamp(2.125rem, 4.2vw, 3.125rem);   /* 50 */
+  --fs-subhead: clamp(1.5rem, 2.4vw, 1.875rem);    /* 30 */
+  --fs-caption: clamp(1.0625rem, 1.4vw, 1.25rem);  /* 20 */
+  --fs-note: 0.6875rem;                            /* 11 */
+}
+/* Header: each page's main title */
+.hero__title, .ev-hero__title, .post__title, .pf-head__title, .tk-hero__title, .pr-name { font-size: var(--fs-header); }
+/* Sub head: section titles, feature titles, pull lines, big figures */
+.section-title, .ab-title, .persp-card__title, .ev-feature__title, .moment__title, .ep-h, .pr-h,
+.iv-door__title, .lf-intern__title, .ev-soon__title, .ab-mission__text, .ab-story__pull, .ab-story .ab-story__pull,
+.book__title, .svc-dialog__title, .e2e-card__title, .lf-ev__title, .post__prose > h2, .pv-series__name,
+.co-media__tile--lead .co-media__title, .co-next strong, .post__quote, .stat dd, .pf-stats dd, .e2e-card__n, .co-label { font-size: var(--fs-subhead); }   /* company pages: Founders, Milestones, Based in */
+/* Caption: intro lines under titles, card and item titles */
+.hero__lede, .ab-hero__lede, .post__lede, .pf-head__sub, .bc-hero__lede, .iv-path__lede, .tk-hero__sub, .co-desc, .bc-text,
+.svc-card, .persp-card__body, .person__name, .people--6 .person__name, .ev-row__title, .ev-item__title, .campus-card__title,
+.press-all__title, .iv-steps__title, .iv-crew__title, .lf-role__title, .tk-card__name, .co-facts li, .co-person strong, .press-card__title,
+.co-media__title, .pv-row__title, .bc-partner__name, .how-step__title, .how-col__for, .pr-role, .ab-quote blockquote,
+.founder-quote blockquote p, .post__prose > h3, .ep-next, .pv-soon, .jr-year__n { font-size: var(--fs-caption); }
+/* Note: small labels, tags and meta lines */
+.eyebrow, .svc-dialog__group, .co-dialog__label, .person__more, .post__back, .ev-row__type, .ev-mode, .ev-row__month,
+.ab-quote figcaption, .press-card__meta, .press-card__also, .press-row__also, .press-row__meta, .press-card__type,
+.press-card__topic, .press-group__title, .co-media__meta, .co-media__pub, .co-next span, .bc-partner__meta,
+.work__meta, .profile__works-n, .jr-year__tag, .tool__eyebrow, .co-tag { font-size: var(--fs-note); }
+
+/* ==========================================================================
+   Chalkboard realism: slate grain, eraser sweeps,
+   chalk dust settled along the ledge, and a wooden frame and tray with grain.
+   All decoration sits under the copy, the sketch and the drawing canvas.
+   ========================================================================== */
+.board__face { isolation: isolate; }
+.board__face::before, .board__face::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.board__face::before {                       /* slate grain + eraser sweeps */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 240px 240px,
+    radial-gradient(38% 22% at 30% 40%, rgba(255, 255, 255, 0.05), transparent 72%),
+    radial-gradient(30% 16% at 64% 70%, rgba(255, 255, 255, 0.045), transparent 70%),
+    linear-gradient(168deg, transparent 22%, rgba(255, 255, 255, 0.035) 30%, transparent 37%, transparent 55%, rgba(255, 255, 255, 0.03) 62%, transparent 70%);
+  mix-blend-mode: screen; opacity: 0.75;
+}
+.board__face::after {                        /* chalk dust settled at the bottom edge and in the corners */
+  background:
+    linear-gradient(0deg, rgba(240, 244, 238, 0.16), rgba(240, 244, 238, 0.05) 5%, transparent 14%),
+    radial-gradient(14% 18% at 0 100%, rgba(240, 244, 238, 0.1), transparent 70%),
+    radial-gradient(14% 18% at 100% 100%, rgba(240, 244, 238, 0.1), transparent 70%);
+}
+/* the title in chalk too, with a slight glow of chalk dust */
+.board__eyebrow { filter: url(#chalk); text-shadow: 0 0 10px rgba(206, 170, 253, 0.25); }
+.board__title { text-shadow: 0 0 8px rgba(246, 241, 255, 0.18); }
+/* wooden frame and tray: wood grain over the existing tones */
+.board__face {
+  border-image: repeating-linear-gradient(90deg, #C29773 0 13px, #BC906D 13px 21px, #C49A77 21px 34px, #B48866 34px 36px, #C0946F 36px 52px, #BA8E6B 52px 61px) 15;
+}
+.board__tray {
+  background:
+    repeating-linear-gradient(90deg, rgba(90, 55, 25, 0.06) 0 1px, transparent 1px 17px, rgba(255, 235, 210, 0.05) 17px 20px, transparent 20px 43px, rgba(90, 55, 25, 0.05) 43px 45px, transparent 45px 71px),
+    linear-gradient(180deg, #8E6646, #B98D6B 14%, #C79C79 46%, #A97D5B);
+}
+.board__tray::before {                       /* a dusting of chalk on the ledge */
+  content: ""; position: absolute; left: 4%; right: 4%; top: 4px; height: 6px; border-radius: 3px; pointer-events: none;
+  background: radial-gradient(60% 100% at 30% 50%, rgba(255, 255, 255, 0.35), transparent 70%), radial-gradient(40% 100% at 78% 50%, rgba(255, 255, 255, 0.28), transparent 70%);
+  filter: blur(1px);
+}
+@media (max-width: 860px) { .board__face { border-image-width: 10px; } }
+@media (prefers-contrast: more) { .board__face::before, .board__face::after { display: none; } }

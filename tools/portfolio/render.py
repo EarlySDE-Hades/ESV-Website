@@ -5,6 +5,7 @@ Called by tools/build.py:
   company_pages()     -> [(output file, <main> html, meta description)] from tools/portfolio/company.html
 """
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -118,9 +119,15 @@ def _press_tiles(topic):
       </section>'''
 
 
-def _group(title, items):
-    return (f'<div class="co-facts__group"><h2 class="co-label">{title}</h2><ul role="list">'
-            + "".join(f"<li>{escape(t)}</li>" for t in items) + "</ul></div>")
+def _keep(text):
+    """Escape, and keep hyphenated words (Co-founded, e-commerce, 50,000+) whole: a line never breaks at their dash."""
+    return re.sub(r"[\w.,+]+(?:-[\w.,+]+)+", lambda m: f'<span class="nobr">{m.group(0)}</span>', escape(text))
+
+
+def _group(title, items, bullets=False):
+    ul = '<ul class="co-facts__bullets">' if bullets else '<ul role="list">'
+    return (f'<div class="co-facts__group"><h2 class="co-label">{title}</h2>{ul}'
+            + "".join(f"<li>{_keep(t)}</li>" for t in items) + "</ul></div>")
 
 
 def company_pages():
@@ -130,7 +137,7 @@ def company_pages():
     for n, c in enumerate(cs):
         side = []
         if c.get("milestones"):
-            side.append(_group("Milestones", c["milestones"]))
+            side.append(_group("Milestones", c["milestones"], bullets=True))
         if c.get("location"):
             side.append(_group("Based in", [c["location"]]))
         tags = f'<li class="co-tag">{escape(c["sector"])}</li>'
@@ -147,7 +154,7 @@ def company_pages():
             "{{SCENE}}": scene(c["sector"]),
             "{{PEOPLE}}": _people(c),
             "{{NAME}}": escape(c["name"]),
-            "{{DESCRIPTION}}": escape(c["description"]),
+            "{{DESCRIPTION}}": _keep(c["description"]),
             "{{FACTS}}": "\n            ".join(side),
             "{{TAGS}}": tags,
             "{{SITE}}": site,

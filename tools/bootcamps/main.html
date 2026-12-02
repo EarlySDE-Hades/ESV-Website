@@ -4,15 +4,14 @@
          chalk on the tray; without JS it is a finished board. The partner and campus lists are filled in by tools/build.py. -->
     <section class="board-hero" aria-labelledby="bc-title">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.35" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feDisplacementMap in="c" in2="n" scale="1.6"/></filter>
+        <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.35" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feDisplacementMap in="c" in2="n" scale="1.6"/></filter><filter id="chalk-speck" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 2.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feDisplacementMap in="c" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
       </svg>
       <div class="container">
         <div class="board" data-board>
           <div class="board__face" data-board-face>
             <div class="board__copy">
-              <p class="board__eyebrow">Bootcamps</p>
-              <h1 class="board__title" id="bc-title">From the classroom to the pitch room.</h1>
-              <p class="board__lede">We connect with aspiring student entrepreneurs, and give them access to funding, mentorship and resources.</p>
+              <h1 class="board__eyebrow" id="bc-title">Bootcamps</h1>
+              <p class="board__title">From the classroom to the pitch room.</p>
               <div class="board__ctas">
                 <a class="btn" href="mailto:bootcamp@earlyseedventures.com?subject=Bootcamp%20enquiry">Bring it to your campus</a>
                 <a class="board__link" href="bootcamps.html#case-study">See how it ran at Manipal</a>
@@ -175,7 +174,7 @@
         <h2 class="ab-title" id="bc-close-title" data-reveal>Bring a bootcamp to your campus</h2>
         <p class="bc-hero__lede" data-reveal style="--i:1">Tell us about your incubation centre or entrepreneurship cell and we’ll plan a programme together.</p>
         <div class="hero__ctas" data-reveal style="--i:2">
-          <a class="btn" href="mailto:bootcamp@earlyseedventures.com?subject=Bootcamp%20enquiry">bootcamp@earlyseedventures.com</a>
+          <a class="btn" href="mailto:bootcamp@earlyseedventures.com?subject=Bootcamp%20enquiry">Bring it to your campus</a>
         </div>
       </div>
     </section>
