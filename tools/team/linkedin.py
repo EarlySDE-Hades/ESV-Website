@@ -43,7 +43,7 @@ def load():
 def people(src):
     """(slug, name, section) for every card on the Team page, in page order."""
     out, section = [], ""
-    for m in re.finditer(r'<h2 class="section-title" id="[\w-]+">([^<]+)</h2>|<img class="person__photo" src="assets/team/([\w-]+)\.webp"[\s\S]*?<span class="person__name">([^<]+)</span>', src):
+    for m in re.finditer(r'<h[12] class="section-title" id="[\w-]+">([^<]+)</h[12]>|<img class="person__photo" src="assets/team/([\w-]+)\.webp"[\s\S]*?<span class="person__name">([^<]+)</span>', src):
         if m.group(1):
             section = unescape(m.group(1))
         else:
