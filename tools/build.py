@@ -1,7 +1,7 @@
 """Build the inner pages from index.html's head, header and footer plus each page's own <main>.
 
     about.html   <- tools/about/main.html
-    team.html    <- tools/team/main.html
+    team.html    <- tools/team/main.html (+ linkedin.xlsx: everyone's LinkedIn link)
     team-<slug>.html  <- tools/team/profiles.py (the profile templates in main.html + profiles.json)
     press.html   <- tools/press/main.html (+ tools/press/press.json)
     perspectives.html, perspective-<slug>.html  <- tools/perspectives/ (+ posts.json)
@@ -95,6 +95,7 @@ portfolio_render = _load("portfolio_render", "tools/portfolio/render.py")
 perspectives_render = _load("perspectives_render", "tools/perspectives/render.py")
 toolkit_render = _load("toolkit_render", "tools/toolkit/render.py")
 profiles = _load("profiles", "tools/team/profiles.py")
+linkedin = _load("linkedin", "tools/team/linkedin.py")
 bootcamps_render = _load("bootcamps_render", "tools/bootcamps/render.py")
 invest_render = _load("invest_render", "tools/invest/render.py")
 events_render = _load("events_render", "tools/events/render.py")
@@ -129,6 +130,8 @@ def write(out, main, description, label, title=None):
 
 for out, main_src, description, label in PAGES:
     main = (ROOT / main_src).read_text(encoding="utf-8")
+    if out == "team.html":
+        main = linkedin.apply(main)   # LinkedIn links from tools/team/linkedin.xlsx
     if out in FILLERS:
         for key, value in FILLERS[out]().items():
             main = main.replace(key, value)

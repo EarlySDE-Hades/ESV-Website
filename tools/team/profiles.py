@@ -15,8 +15,15 @@ def page_of(slug):
     return f"team-{slug}.html"
 
 
+def _linkedin():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("team_linkedin", HERE / "linkedin.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
 def people():
-    src = (HERE / "main.html").read_text(encoding="utf-8")
+    src = _linkedin().apply((HERE / "main.html").read_text(encoding="utf-8"))
     tpl = {m[0]: m for m in re.findall(r'<template id="team-([\w-]+)" data-group="([^"]*)" data-title="([^"]*)"[^>]*>([\s\S]*?)</template>', src)}
     out = []
     for p in json.loads((HERE / "profiles.json").read_text(encoding="utf-8"))["people"]:

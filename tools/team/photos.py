@@ -26,7 +26,7 @@ PEOPLE = [
 ]
 # Growth partners: cut-outs lifted from the BNI deck (slide "Our Growth Partners")
 PEOPLE += [(f"partners/{slug}.png", slug) for slug in (
-    "pankaj-harwansh", "s-robin", "subramanian-srinivasan", "suresh-menon", "sandeep-agrawal", "anup-nathani", "sanket-vathare")]
+    "pankaj-harwansh", "s-robin", "subramanian-srinivasan", "suresh-menon", "sandeep-agrawal", "anup-nathani", "sanket-vathare", "ashish-trivedi")]
 # Team members: cleaned, upscaled cut-outs in source/Team Photos/cleaned/ (gitignored)
 PEOPLE += [(f"../Team Photos/cleaned/{slug}.png", slug) for slug in (
     "sakshay-upadhyay", "karan-shah", "mehak-gupta", "ruhaan-gupta", "siddhant-baliga",

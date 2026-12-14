@@ -2998,6 +2998,9 @@ a.person__card { color: inherit; }
 /* Team cards: straight to the full page, beside the pop-up's quick view */
 .person__full { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font: 500 0.9375rem/1.2 var(--font-sans); color: #4B38D8; text-decoration: underline; text-decoration-color: rgba(116, 95, 253, 0.4); text-underline-offset: 4px; }
 .people > .person:has(.person__full) .person__card { padding-bottom: 0; }
+.person__li { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 2px; font: 500 0.875rem/1.2 var(--font-sans); color: #4B38D8; text-decoration: underline; text-decoration-color: rgba(116, 95, 253, 0.4); text-underline-offset: 4px; }
+.person__li .profile__li { width: 16px; height: 16px; border-radius: 3px; }
+@media (hover: hover) and (pointer: fine) { .person__li:hover { text-decoration-color: currentColor; } }
 .person__full svg { flex: none; transition: transform 220ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .person__full:hover { text-decoration-color: currentColor; } .person__full:hover svg { transform: translateX(3px); } }
 
