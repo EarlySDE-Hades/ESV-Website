@@ -3728,3 +3728,121 @@ a.person__card { color: inherit; }
 }
 @media (max-width: 860px) { .board__face { border-image-width: 10px; } }
 @media (prefers-contrast: more) { .board__face::before, .board__face::after { display: none; } }
+
+/* ==========================================================================
+   Prologue page, Dec 2026 layout (tools/prologue/main.html). Type: headline 50,
+   sub text 30, body 20. Our offerings (#pl-services) keeps its own styles above.
+   ========================================================================== */
+.pl-page { background: #F4F4F4; }
+#pl-services { padding-bottom: clamp(24px, 3vw, 40px); background: radial-gradient(circle, #E2E2E2 1px, transparent 1px) 0 0 / 24px 24px, #fff; }
+#pl-services > .container { padding-bottom: 8px; }
+.pl-hl { font: 700 var(--fs-header)/1.12 var(--pl-font); letter-spacing: -0.015em; color: var(--pl-ink); text-wrap: balance; }
+.pl-subtext { margin-top: 16px; font: 500 var(--fs-subhead)/1.3 var(--pl-font); color: var(--pl-ink); text-wrap: balance; }
+.pl-hl--blue, .pl-subtext--blue { color: var(--pl-blue); }
+.pl-body { margin-top: 18px; font: 400 var(--fs-caption)/1.6 var(--pl-font); color: var(--pl-ink); }
+.pl-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.pl-btn { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.875rem; color: #fff; min-width: 220px; }
+.pl-btn--dark { background: var(--pl-dark); color: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+#pl-services .pl-btn { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; color: var(--pl-ink); min-width: 0; }   /* offerings unchanged */
+
+/* Hero: the lockup among colour balls */
+.pl-page .pl-hero { padding: clamp(20px, 3vw, 40px) 0 clamp(36px, 5vw, 64px); overflow: hidden; }
+.pl-stage { position: relative; min-height: clamp(440px, 48vw, 620px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.pl-orbit { position: absolute; inset: 0; }
+.pl-hero__lockup, .pl-hero__tag { position: relative; z-index: 1; pointer-events: none; }
+.pl-hero__lockup img { display: block; width: clamp(220px, 30vw, 380px); height: auto; margin-left: 4%; }
+.pl-hero__tag { justify-self: end; max-width: 20ch; margin: 8% 2% 0 0; font: 700 var(--fs-subhead)/1.25 var(--pl-font); color: var(--pl-ink); }
+.pl-ball {
+  --k: min(1.3px, 0.1vw);
+  position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * var(--k)); height: calc(var(--s) * var(--k));
+  transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pl-ball__in {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; color: #fff;
+  background: var(--c); box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45);
+  animation: pl-float var(--f) ease-in-out var(--fd) infinite alternate;
+  transition: scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 320ms ease-out;
+}
+.pl-ball__in svg { width: 50%; height: 50%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-ball__in img { width: 100%; height: 100%; object-fit: cover; }
+.pl-ball--orange { --c: var(--pl-orange); } .pl-ball--blue { --c: var(--pl-blue); } .pl-ball--gold { --c: var(--pl-gold); }
+.pl-ball--mint { --c: var(--pl-mint); } .pl-ball--teal { --c: var(--pl-teal); } .pl-ball--grey { --c: var(--pl-grey); } .pl-ball--dark { --c: #3A3A3A; }
+.pl-ball--gold .pl-ball__in, .pl-ball--mint .pl-ball__in { color: #1B1B1B; }
+.pl-ball__label {
+  position: absolute; left: 50%; top: calc(100% + 8px); z-index: 3; padding: 6px 10px; border-radius: 30px; white-space: nowrap;
+  background: var(--pl-ink); color: #fff; font: 600 0.75rem/1 var(--pl-font);
+  opacity: 0; transform: translate(-50%, -4px); pointer-events: none; transition: opacity 180ms ease-out, transform 240ms ease-out;
+}
+@keyframes pl-float { from { translate: 0 -5px; } to { translate: 0 6px; } }
+@media (hover: hover) and (pointer: fine) {
+  .pl-ball:hover { z-index: 2; }
+  .pl-ball:hover .pl-ball__in { scale: 1.16; box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.5); }
+  .pl-ball:hover .pl-ball__label { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .pl-ball__in { animation: none; } .pl-ball { transition: none; } }
+
+/* Write your Prologue: the grey band */
+.pl-band { padding: clamp(56px, 7vw, 88px) 0; background: var(--pl-grey); color: #fff; }
+.pl-band__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.pl-band .pl-hl, .pl-band .pl-subtext, .pl-band .pl-body { color: #fff; }
+.pl-band .pl-proof { margin: 0; padding: 30px 12px 104px; background: #fff; border-radius: 4px; color: var(--pl-ink); }
+.pl-band .pl-proof::before { display: none; }
+
+/* Built from the investor side */
+.pl-story__copy { margin-top: 24px; }
+.pl-story__copy p { font: 400 var(--fs-caption)/1.6 var(--pl-font); color: var(--pl-blue); }
+.pl-story__copy p + p { margin-top: 18px; }
+
+/* Poised to scale: the four-colour grid, sized to the page scale */
+.pl-page .pl-scale { border-radius: 0; margin-top: 28px; }
+.pl-page .pl-scale li { color: #fff; }
+.pl-page .pl-scale li:nth-child(3), .pl-page .pl-scale li:nth-child(4) { color: #1B1B1B; }   /* dark text keeps gold and mint readable */
+.pl-page .pl-scale h3 { font: 700 var(--fs-caption)/1.3 var(--pl-font); }
+.pl-page .pl-scale p { margin-top: 14px; font: 400 var(--fs-caption)/1.5 var(--pl-font); opacity: 0.92; }
+
+/* How we work */
+.pl-how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 36px; }
+.pl-how__icon { display: block; height: 80px; }
+.pl-how__icon img, .pl-how__icon svg { height: 100%; width: auto; }
+.pl-how h3 { margin-top: 22px; font: 700 var(--fs-subhead)/1.2 var(--pl-font); color: var(--pl-blue); }
+.pl-how p { margin-top: 12px; font: 400 var(--fs-caption)/1.5 var(--pl-font); color: var(--pl-blue); }
+.pl-rule { margin: clamp(56px, 7vw, 88px) 0 0; border: 0; border-top: 1.5px solid #6B6B6B; }
+
+/* Who it's for: title left, a carousel of blue tiles right */
+.pl-who__inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.pl-who .pl-subtext { margin-top: 10px; }
+.pl-tiles.carousel { margin-top: 0; max-width: none; align-items: center; }
+.pl-tiles .carousel__arrow { margin-top: 0; }
+.pl-tiles .strip { cursor: default; }
+.pl-tiles .strip__track { will-change: transform; }
+.pl-tiles .strip__track { gap: 14px; padding-inline: 8px; }
+.pl-tile { flex: none; display: grid; place-items: center; width: clamp(150px, 15vw, 190px); min-height: 110px; padding: 16px; background: var(--pl-blue); color: #fff; text-align: center; font: 700 var(--fs-caption)/1.25 var(--pl-font); }
+
+/* What Prologue does not do: the yellow band */
+.pl-limits { margin-top: clamp(72px, 9vw, 112px); padding: clamp(56px, 7vw, 88px) 0; background: var(--pl-gold); }
+.pl-limits__list { margin-top: 24px; display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
+.pl-limits__list li { font: 400 var(--fs-caption)/1.5 var(--pl-font); }
+.pl-limits .pl-body { max-width: 75ch; margin-top: 22px; }
+
+/* Close */
+.pl-page .pl-close { padding-bottom: clamp(80px, 10vw, 120px); }
+
+@media (max-width: 1000px) {
+  .pl-band__inner, .pl-who__inner { grid-template-columns: minmax(0, 1fr); }
+  .pl-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .pl-stage { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 150px 0 150px; text-align: center; }
+  .pl-hero__lockup img { margin-inline: auto; }
+  .pl-hero__tag { justify-self: center; margin: 24px 0 0; }
+  .pl-ball { --k: 0.7px; }
+  .pl-ball--mid { display: none; }   /* phones: balls only above and below the lockup */
+  .pl-how { grid-template-columns: minmax(0, 1fr); }
+  .pl-btn { flex: 1 1 100%; min-width: 0; }
+}
+/* Our offerings: every service card in the same Prologue blue */
+.pl-page .pl-cards li:nth-child(n) { background: var(--pl-blue); }
+/* Investor communication tab: its cards all in teal, the tab's own colour */
+.pl-page #pl-panel-1 .pl-cards li:nth-child(n) { background: var(--pl-teal); }
+/* Workshops and bootcamp tab: its cards all in mint, the tab's own colour */
+.pl-page #pl-panel-2 .pl-cards li:nth-child(n) { background: var(--pl-mint); }

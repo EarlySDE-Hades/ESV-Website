@@ -1327,6 +1327,62 @@
   const evFilter = $('[data-ev-filter]');
   if (evFilter) initEventFilter(evFilter);
   $$('[data-pl-tabs]').forEach(initPlTabs);
+  $$('[data-pl-orbit]').forEach(initPlOrbit);
+  $$('[data-pl-loop]').forEach(initPlLoop);
+
+  /* Prologue "Who it's for": an endless carousel. Next slides one tile left and moves the first tile to the end;
+     Previous brings the last tile to the front and slides it in. Arrows, arrow keys or a swipe; never runs out. */
+  function initPlLoop(root) {
+    const track = $('[data-loop-track]', root), view = $('[data-loop-view]', root);
+    let busy = false;
+    const step = () => { const a = track.children[0], b = track.children[1]; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; };
+    const dur = reduceMotion.matches ? 0 : 420;
+    const slide = (to, done) => {
+      if (!dur) { done(); return; }
+      track.style.transition = `transform ${dur}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      track.style.transform = `translate3d(${to}px,0,0)`;
+      setTimeout(done, dur);
+    };
+    const reset = (x) => { track.style.transition = 'none'; track.style.transform = `translate3d(${x}px,0,0)`; void track.offsetWidth; };
+    function next() {
+      if (busy) return; busy = true;
+      slide(-step(), () => { track.appendChild(track.firstElementChild); reset(0); busy = false; });
+    }
+    function prev() {
+      if (busy) return; busy = true;
+      const s = step(); track.insertBefore(track.lastElementChild, track.firstElementChild); reset(-s);
+      slide(0, () => { reset(0); busy = false; });
+    }
+    $('[data-loop-next]', root).addEventListener('click', next);
+    $('[data-loop-prev]', root).addEventListener('click', prev);
+    view.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); next(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); } });
+    let sx = null;
+    view.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+    view.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (dx < -40) next(); else if (dx > 40) prev(); });
+    view.addEventListener('pointercancel', () => { sx = null; });
+  }
+
+  /* Prologue hero: the colour balls drift away from the cursor and settle back when it leaves (hover only, no clicks).
+     Each ball also lifts and shows its label on hover (css .pl-ball:hover). Off for touch and reduced motion. */
+  function initPlOrbit(stage) {
+    if (reduceMotion.matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const balls = $$('[data-pl-ball]', stage);
+    let frame = 0, px = 0, py = 0;
+    const push = () => {
+      frame = 0;
+      balls.forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const cx = r.left + r.width / 2 - (parseFloat(b.style.getPropertyValue('--mx')) || 0);
+        const cy = r.top + r.height / 2 - (parseFloat(b.style.getPropertyValue('--my')) || 0);
+        const dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy), reach = 170 + r.width / 2;
+        const f = d < reach && d > r.width / 2 ? (1 - d / reach) * 36 : 0;   // the cursor on a ball itself: it stays put to be hovered
+        b.style.setProperty('--mx', `${(dx / (d || 1)) * f}px`);
+        b.style.setProperty('--my', `${(dy / (d || 1)) * f}px`);
+      });
+    };
+    stage.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!frame) frame = requestAnimationFrame(push); });
+    stage.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); frame = 0; balls.forEach((b) => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); }); });
+  }
   $$('[data-co-dialog]').forEach((d) => { if (d.showModal) initCompanies(d); });
 
   /* ------------------------------------------------------------------------
