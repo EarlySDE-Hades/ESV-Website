@@ -13,6 +13,10 @@ def events():
     return json.loads((HERE / "events.json").read_text(encoding="utf-8"))["past"]
 
 
+def upcoming():
+    return json.loads((HERE / "events.json").read_text(encoding="utf-8")).get("upcoming", [])
+
+
 def _text(s):
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a class="post__link" href="\2">\1</a>', e(s))
 
@@ -35,8 +39,62 @@ def _card(i, x):
           </li>'''
 
 
+def _step(i):
+    return f' style="--i:{i}"' if i else ""
+
+
+def _announcement(i, x):
+    """The large card for an event with a date. data-ends: it removes itself after that time (js: initEventFilter)."""
+    ends = f' data-ends="{e(x["ends"])}"' if x.get("ends") else ""
+    facts = "".join(f"\n                <div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in x.get("facts", []))
+    facts = f'''
+              <dl class="ev-soon__facts">{facts}
+              </dl>''' if facts else ""
+    ctas, reg, about = "", x.get("register"), x.get("about")
+    if reg:
+        ctas += f'''
+                <a class="btn lf-btn" href="{e(reg["url"])}" target="_blank" rel="noopener">Register<span class="visually-hidden"> for {e(reg.get("for") or x["title"])} (opens in a new tab)</span></a>'''
+    if about:
+        ctas += f'''
+                <a class="btn btn--ghost" href="{e(about["href"])}">{e(about["label"])}</a>'''
+    ctas = f'''
+              <div class="ev-soon__ctas">{ctas}
+              </div>''' if ctas else ""
+    speakers = "".join(f'''
+              <a href="team-{s["team"]}.html"><img src="assets/team/{s["team"]}.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><span>{e(s["name"])}<small>{e(s["role"])}</small></span></a>''' for s in x.get("speakers", []))
+    speakers = f'''
+            <div class="ev-soon__speakers">
+              <p class="ev-soon__label">Featured speakers</p>{speakers}
+            </div>''' if speakers else ""
+    return f'''          <li class="ev-soon" data-mode="{x["mode"]}"{ends} data-reveal{_step(i)}>
+            <div class="ev-soon__body">
+              <p class="ev-soon__tags"><span class="ev-mode ev-mode--soon">Coming soon</span> {_tags(x)}</p>
+              <h3 class="ev-soon__title">{e(x["title"])}</h3>
+              <p class="ev-soon__when">{e(x["when"])}</p>
+              <p class="ev-soon__text">{e(x["text"])}</p>{facts}{ctas}
+            </div>{speakers}
+          </li>'''
+
+
+def _placeholder(i, x):
+    return f'''          <li class="ev-row" data-mode="{x["mode"]}" data-reveal{_step(i)}>
+            <div class="ev-row__date" aria-label="Date to be announced"><span class="ev-row__day">TBA</span><span class="ev-row__month">Date</span></div>
+            <div class="ev-row__body">
+              <p class="ev-row__type">{e(x["type"])} <span class="ev-mode ev-mode--{x["mode"]}">{x["mode"].capitalize()}</span></p>
+              <h3 class="ev-row__title">{e(x["title"])}</h3>
+              <p class="ev-row__meta">{e(x["meta"])}</p>
+            </div>
+            <a class="btn btn--sm ev-row__cta is-disabled" aria-disabled="true">Register</a>
+          </li>'''
+
+
 def render():
-    return {"{{PAST_EVENTS}}": "\n".join(_card(i, x) for i, x in enumerate(events()))}
+    soon = upcoming()
+    return {
+        "{{UPCOMING}}": "\n".join((_announcement if x["kind"] == "card" else _placeholder)(i, x) for i, x in enumerate(soon)),
+        "{{UPCOMING_EMPTY}}": "hidden " if soon else "",
+        "{{PAST_EVENTS}}": "\n".join(_card(i, x) for i, x in enumerate(events())),
+    }
 
 
 def _img(p, folder, lazy=True):

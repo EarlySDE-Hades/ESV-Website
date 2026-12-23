@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EXT = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-# Story order on the page: newest first
+# Story order on the page: newest first. Stories added to press.json later go above these, the last one added first
 STORY_ORDER = ["startup-mixer", "electriq", "alchemyst", "skill-titans"]
 # Featured order: the established publications first, as listed in the brief
 FEATURED_ORDER = ["Forbes India", "Moneycontrol", "Financial Express", "Entrepreneur India", "The Tribune", "YourStory", "Inc42"]
@@ -53,7 +53,9 @@ def render():
     data = json.loads((HERE / "press.json").read_text(encoding="utf-8"))
     stories = data["stories"]
     items = [i for i in data["items"] if i["verificationStatus"] == "verified"]
-    by_story = {s: sorted([i for i in items if i["topic"] == s], key=lambda i: (not i["featured"], i["date"] or "")) for s in STORY_ORDER}
+    order = [s for s in reversed(stories) if s not in STORY_ORDER] + STORY_ORDER
+    order = [s for s in order if any(i["topic"] == s for i in items)]
+    by_story = {s: sorted([i for i in items if i["topic"] == s], key=lambda i: (not i["featured"], i["date"] or "")) for s in order}
 
     # Featured carousel cards
     featured = sorted([i for i in items if i["featured"]],
@@ -74,7 +76,7 @@ def render():
 
     # Front page: one column per story, led by its best-known piece
     cols = []
-    for s in STORY_ORDER:
+    for s in order:
         lead = by_story[s][0]
         photo = ('\n              <img class="paper__photo" src="assets/perspectives/skill-titans.webp" alt="" loading="lazy" decoding="async" />'
                  if s == "skill-titans" else "")
@@ -88,7 +90,7 @@ def render():
 
     # Full list grouped by story
     groups = []
-    for s in STORY_ORDER:
+    for s in order:
         rows = []
         for i in sorted(by_story[s], key=lambda i: (FEATURED_ORDER.index(i["publication"]) if i["publication"] in FEATURED_ORDER else 99, TYPE_RANK[i["coverageType"]], i["date"] or "")):
             rows.append(f'''              <li class="press-row" data-type="{i["coverageType"]}">
@@ -110,6 +112,6 @@ def render():
         "{{FRONT_PAGE}}": "\n".join(cols),
         "{{ALL}}": "\n".join(groups),
         "{{ARTICLE_COUNT}}": str(len(items)),
-        "{{STORY_COUNT}}": str(len(STORY_ORDER)),
+        "{{STORY_COUNT}}": str(len(order)),
         "{{COVERAGE_SPAN}}": f"Coverage {years[0]} to {years[-1]}",
     }

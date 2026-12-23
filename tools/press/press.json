@@ -125,9 +125,18 @@
       "verificationStatus": "verified",
       "notes": "Advertorial disclaimer on page: press release provided by VMPL via ANI.",
       "syndicated": [
-        { "publication": "ThePrint", "url": "https://theprint.in/ani-press-releases/after-a-sold-out-debut-the-startup-mixer-returns-with-edition-2-in-mumbai-on-september-2/3029327/" },
-        { "publication": "British Columbia Times", "url": "https://www.britishcolumbiatimes.com/news/after-a-sold-out-debut-the-startup-mixer-returns-with-edition-2-in-mumbai-on-september-220260831111628/" },
-        { "publication": "Matrix News", "url": "https://web.matrixnews.in/news/Ndd105abf2fbc59d98f442fd289dc14ec" }
+        {
+          "publication": "ThePrint",
+          "url": "https://theprint.in/ani-press-releases/after-a-sold-out-debut-the-startup-mixer-returns-with-edition-2-in-mumbai-on-september-2/3029327/"
+        },
+        {
+          "publication": "British Columbia Times",
+          "url": "https://www.britishcolumbiatimes.com/news/after-a-sold-out-debut-the-startup-mixer-returns-with-edition-2-in-mumbai-on-september-220260831111628/"
+        },
+        {
+          "publication": "Matrix News",
+          "url": "https://web.matrixnews.in/news/Ndd105abf2fbc59d98f442fd289dc14ec"
+        }
       ]
     },
     {
@@ -144,7 +153,10 @@
       "mentions": "Early Seed Ventures participated in the round",
       "verificationStatus": "verified",
       "syndicated": [
-        { "publication": "The Startup Trends", "url": "https://www.thestartuptrends.com/Blog/3413/Gen-AI-SaaS-startup-Alchemyst-AI-raises-USD-300000-in-a-pre-Seed-funding-round.aspx" }
+        {
+          "publication": "The Startup Trends",
+          "url": "https://www.thestartuptrends.com/Blog/3413/Gen-AI-SaaS-startup-Alchemyst-AI-raises-USD-300000-in-a-pre-Seed-funding-round.aspx"
+        }
       ]
     },
     {
@@ -261,12 +273,40 @@
     }
   ],
   "excluded": [
-    { "publication": "India's News", "url": "https://www.indiasnews.net/news/279276284/after-a-sold-out-debut-the-startup-mixer-returns-with-edition-2-in-mumbai-on-september-2", "reason": "Blocked automated checks (HTTP 403); could not verify. Syndicated copy of the Startup Mixer release." },
-    { "publication": "Dealroom", "url": "https://app.dealroom.co/news/feed/electriq-closes-early-seed-funding-with-5-000-vehicle-order-pipeline-as-profitable-ev-mobility-oem-eyes-global-expansion", "reason": "Blocked automated checks (HTTP 403); database news feed, not an article." },
-    { "publication": "CB Insights", "url": "https://www.cbinsights.com/investor/earlyseeed-ventures", "reason": "Database profile, not a news article." },
-    { "publication": "FoundersDay", "url": "https://foundersday.co/startupfunding/india-vc-funding-tracker-for-cleantech-startups", "reason": "Funding tracker listing, not an article." },
-    { "publication": "EquityBulls", "url": "https://www.equitybulls.com/keyword/earlyseedventures", "reason": "Keyword listing page; not resolved to a direct article." },
-    { "publication": "Startuply", "url": "https://startuply.vc/article/alchemyst-ai-is-selling-a-digital-sales-rep-for-300-000-1qc6m0", "reason": "Later retrospective (Apr 2026) that dates the round to August 2025; the round was announced in October 2024." },
-    { "publication": "Institutional references (MIT-WPU, RCOEM newsletters, HACKMIT report)", "url": null, "reason": "Not news coverage; left out of this page." }
+    {
+      "publication": "India's News",
+      "url": "https://www.indiasnews.net/news/279276284/after-a-sold-out-debut-the-startup-mixer-returns-with-edition-2-in-mumbai-on-september-2",
+      "reason": "Blocked automated checks (HTTP 403); could not verify. Syndicated copy of the Startup Mixer release."
+    },
+    {
+      "publication": "Dealroom",
+      "url": "https://app.dealroom.co/news/feed/electriq-closes-early-seed-funding-with-5-000-vehicle-order-pipeline-as-profitable-ev-mobility-oem-eyes-global-expansion",
+      "reason": "Blocked automated checks (HTTP 403); database news feed, not an article."
+    },
+    {
+      "publication": "CB Insights",
+      "url": "https://www.cbinsights.com/investor/earlyseeed-ventures",
+      "reason": "Database profile, not a news article."
+    },
+    {
+      "publication": "FoundersDay",
+      "url": "https://foundersday.co/startupfunding/india-vc-funding-tracker-for-cleantech-startups",
+      "reason": "Funding tracker listing, not an article."
+    },
+    {
+      "publication": "EquityBulls",
+      "url": "https://www.equitybulls.com/keyword/earlyseedventures",
+      "reason": "Keyword listing page; not resolved to a direct article."
+    },
+    {
+      "publication": "Startuply",
+      "url": "https://startuply.vc/article/alchemyst-ai-is-selling-a-digital-sales-rep-for-300-000-1qc6m0",
+      "reason": "Later retrospective (Apr 2026) that dates the round to August 2025; the round was announced in October 2024."
+    },
+    {
+      "publication": "Institutional references (MIT-WPU, RCOEM newsletters, HACKMIT report)",
+      "url": null,
+      "reason": "Not news coverage; left out of this page."
+    }
   ]
 }

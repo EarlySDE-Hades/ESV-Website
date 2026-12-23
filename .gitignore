@@ -13,3 +13,6 @@ node_modules/
 tools/hero-layers/.venv/
 tools/hero-layers/out/
 __pycache__/
+
+# Written by tools/deploy.py on Vercel
+/public/

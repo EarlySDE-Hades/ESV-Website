@@ -6,8 +6,12 @@
     "location": "City, or Remote",
     "type": "Full-time",
     "summary": "One or two sentences on the role.",
-    "do": ["What the person will do"],
-    "bring": ["What we are looking for"],
+    "do": [
+      "What the person will do"
+    ],
+    "bring": [
+      "What we are looking for"
+    ],
     "apply": "Optional. A link for this role only; leave out to use 'careers' below."
   },
   "careers": "https://ecosystem.earlyseedventures.com/apply/careers",

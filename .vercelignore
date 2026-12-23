@@ -1,6 +1,6 @@
-# Repo-only material: keep out of the public deployment
+# Repo-only material: keep out of the build. tools/ is needed to build the pages, but is never published:
+# tools/deploy.py copies only the public files into public/.
 docs/
-tools/
 README.md
 .gitignore
 source/

@@ -86,8 +86,7 @@
     </div>
 
     <!-- ============================== Upcoming ============================== -->
-    <!-- Skeleton: each .ev-row is one event. Set data-mode (offline / online) and its badge, then fill in the date tile, type, title, place and the Register link
-         (add an href and remove aria-disabled / is-disabled). Delete rows you don't need. -->
+    <!-- The list comes from "upcoming" in tools/events/events.json (edited in Ecosystem: Admin > Website). -->
     <section class="section ev-section" id="upcoming" aria-labelledby="upcoming-title">
       <div class="container">
         <header class="section-head" data-reveal>
@@ -96,50 +95,9 @@
         </header>
 
         <ul class="ev-list" role="list" data-ev-list>
-          <!-- Details from the Edition 5 posters and luma.com/81i7f8x3. data-ends: the row removes itself after that time (js: initEventFilter) -->
-          <li class="ev-soon" data-mode="offline" data-ends="2026-12-02T18:00:00+05:30" data-reveal>
-            <div class="ev-soon__body">
-              <p class="ev-soon__tags"><span class="ev-mode ev-mode--soon">Coming soon</span> <span class="ev-mode ev-mode--offline">Offline</span> <span class="ev-mode ev-mode--recurring">Recurring</span></p>
-              <h3 class="ev-soon__title">The Startup Mixer, Edition 5</h3>
-              <p class="ev-soon__when">Wednesday 2 December 2026, 4 to 6 pm</p>
-              <p class="ev-soon__text">Two hours of real conversation for founders, investors and advisors, with no long speeches and no crowded pitching. Hosted by Global St. Angelo’s Venture Funding and co-hosted by Earlyseed Ventures and Vis Legis Law Practice.</p>
-              <dl class="ev-soon__facts">
-                <div><dt>Where</dt><dd>Santé Spa Cuisine, Unit No. 6, INS Tower, G Block, Bandra Kurla Complex, Mumbai</dd></div>
-                <div><dt>Fee</dt><dd>₹1,500 per person, including food</dd></div>
-                <div><dt>Who it is for</dt><dd>Founders, angel investors, venture funds, family offices, and legal and financial advisors</dd></div>
-                <div><dt>Places</dt><dd>Limited. The organisers confirm each registration</dd></div>
-              </dl>
-              <div class="ev-soon__ctas">
-                <a class="btn lf-btn" href="https://luma.com/81i7f8x3" target="_blank" rel="noopener">Register<span class="visually-hidden"> for The Startup Mixer on Luma (opens in a new tab)</span></a>
-                <a class="btn btn--ghost" href="event-startup-mixer.html">About the Mixer</a>
-              </div>
-            </div>
-            <div class="ev-soon__speakers">
-              <p class="ev-soon__label">Featured speakers</p>
-              <a href="team-monica-gupta.html"><img src="assets/team/monica-gupta.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><span>CA Monica Gupta<small>Chartered accountant and angel investor</small></span></a>
-              <a href="team-nimit-shah.html"><img src="assets/team/nimit-shah.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><span>CA Nimit Shah<small>Chartered accountant, business and investment advisor</small></span></a>
-            </div>
-          </li>
-          <li class="ev-row" data-mode="online" data-reveal style="--i:1">
-            <div class="ev-row__date" aria-label="Date to be announced"><span class="ev-row__day">TBA</span><span class="ev-row__month">Date</span></div>
-            <div class="ev-row__body">
-              <p class="ev-row__type">Investor session <span class="ev-mode ev-mode--online">Online</span></p>
-              <h3 class="ev-row__title">To be announced</h3>
-              <p class="ev-row__meta">Joining link shared on registration</p>
-            </div>
-            <a class="btn btn--sm ev-row__cta is-disabled" aria-disabled="true">Register</a>
-          </li>
-          <li class="ev-row" data-mode="offline" data-reveal style="--i:2">
-            <div class="ev-row__date" aria-label="Date to be announced"><span class="ev-row__day">TBA</span><span class="ev-row__month">Date</span></div>
-            <div class="ev-row__body">
-              <p class="ev-row__type">Campus programme <span class="ev-mode ev-mode--offline">Offline</span></p>
-              <h3 class="ev-row__title">To be announced</h3>
-              <p class="ev-row__meta">Location to be announced</p>
-            </div>
-            <a class="btn btn--sm ev-row__cta is-disabled" aria-disabled="true">Register</a>
-          </li>
+{{UPCOMING}}
         </ul>
-        <p class="ev-empty" hidden data-ev-empty>No upcoming events of this kind yet.</p>
+        <p class="ev-empty" {{UPCOMING_EMPTY}}data-ev-empty>No upcoming events of this kind yet.</p>
       </div>
     </section>
 

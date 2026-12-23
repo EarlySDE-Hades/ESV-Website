@@ -26,10 +26,31 @@ def _role(o, careers):
           </details>'''
 
 
+def _story_card(i, x):
+    """A story's card on careers.html. Only for stories with a "card"; the first four are laid out by hand in main.html."""
+    w, h = x["size"]
+    return f'''
+          <article class="lf-ev" data-reveal{f' style="--i:{i % 2}"' if i % 2 else ""}>
+            <img src="assets/careers/{x["photo"]}.webp" alt="{e(x["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async" />
+            <h3 class="lf-ev__title">{e(x["card"]["title"])}</h3>
+            <p>{e(x["card"]["text"])}</p>
+            <a class="post__link lf-ev__link" href="life-{x["id"]}.html">Read the story<span class="visually-hidden">: {e(x["card"]["title"])}</span></a>
+          </article>'''
+
+
+def _more_stories():
+    xs = [x for x in json.loads((HERE / "stories.json").read_text(encoding="utf-8"))["stories"] if x.get("card")]
+    rows = ("".join(_story_card(i, x) for i, x in enumerate(xs[k:k + 2])) for k in range(0, len(xs), 2))
+    return "".join(f'''
+
+        <div class="lf-ev-pair">{row}
+        </div>''' for row in rows)
+
+
 def render():
     data = json.loads((HERE / "openings.json").read_text(encoding="utf-8"))
     roles = "\n".join(_role(o, data["careers"]) for o in data["openings"])
-    return {"{{OPENINGS}}": roles or EMPTY, "{{INTERN_HREF}}": e(data["intern"])}
+    return {"{{OPENINGS}}": roles or EMPTY, "{{INTERN_HREF}}": e(data["intern"]), "{{MORE_STORIES}}": _more_stories()}
 
 
 def pages(post_page):

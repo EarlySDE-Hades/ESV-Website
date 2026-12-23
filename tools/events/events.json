@@ -1,5 +1,71 @@
 {
-  "_readme": "Past events, newest first (the Seed to success feature is in main.html). Each makes a card on events.html and a post at event-<id>.html. 'when' is shown as written. 'mode' is offline or online. 'role' is our part in it. Photos: assets/events/<photo>.webp; the card photo is 3:2 unless fit is contain. In post text, [words](page.html) makes a link. After a change run: python tools/build.py. Written from the co-founders' LinkedIn posts ('source', not shown on the site); guests are not named. Dates they don't give: IFTA and GITEX from the organisers' coverage, BNI from the Grimaldi Forum listing, RRU from its poster. 'March 2026' and 'Early 2026' come from the posting dates (23 Mar and 7 Feb 2026). 'review' notes are for us and are never shown; the full list is docs/pre-launch-review.md.",
+  "_readme": "Past events, newest first (the Seed to success feature is in main.html). Each makes a card on events.html and a post at event-<id>.html. 'when' is shown as written. 'mode' is offline or online. 'role' is our part in it. Photos: assets/events/<photo>.webp; the card photo is 3:2 unless fit is contain. In post text, [words](page.html) makes a link. After a change run: python tools/build.py. Written from the co-founders' LinkedIn posts ('source', not shown on the site); guests are not named. Dates they don't give: IFTA and GITEX from the organisers' coverage, BNI from the Grimaldi Forum listing, RRU from its poster. 'March 2026' and 'Early 2026' come from the posting dates (23 Mar and 7 Feb 2026). 'review' notes are for us and are never shown; the full list is docs/pre-launch-review.md. 'upcoming' is the Upcoming list, in order: kind 'card' is a full announcement, which removes itself after 'ends'; kind 'tba' is a one-line placeholder. This file, press.json, openings.json and stories.json are also edited from Ecosystem (Admin > Website).",
+  "upcoming": [
+    {
+      "id": "startup-mixer-5",
+      "kind": "card",
+      "title": "The Startup Mixer, Edition 5",
+      "when": "Wednesday 2 December 2026, 4 to 6 pm",
+      "ends": "2026-12-02T18:00:00+05:30",
+      "mode": "offline",
+      "recurring": true,
+      "text": "Two hours of real conversation for founders, investors and advisors, with no long speeches and no crowded pitching. Hosted by Global St. Angelo’s Venture Funding and co-hosted by Earlyseed Ventures and Vis Legis Law Practice.",
+      "facts": [
+        [
+          "Where",
+          "Santé Spa Cuisine, Unit No. 6, INS Tower, G Block, Bandra Kurla Complex, Mumbai"
+        ],
+        [
+          "Fee",
+          "₹1,500 per person, including food"
+        ],
+        [
+          "Who it is for",
+          "Founders, angel investors, venture funds, family offices, and legal and financial advisors"
+        ],
+        [
+          "Places",
+          "Limited. The organisers confirm each registration"
+        ]
+      ],
+      "register": {
+        "url": "https://luma.com/81i7f8x3",
+        "for": "The Startup Mixer on Luma"
+      },
+      "about": {
+        "label": "About the Mixer",
+        "href": "event-startup-mixer.html"
+      },
+      "speakers": [
+        {
+          "team": "monica-gupta",
+          "name": "CA Monica Gupta",
+          "role": "Chartered accountant and angel investor"
+        },
+        {
+          "team": "nimit-shah",
+          "name": "CA Nimit Shah",
+          "role": "Chartered accountant, business and investment advisor"
+        }
+      ]
+    },
+    {
+      "id": "investor-session",
+      "kind": "tba",
+      "type": "Investor session",
+      "title": "To be announced",
+      "meta": "Joining link shared on registration",
+      "mode": "online"
+    },
+    {
+      "id": "campus-programme",
+      "kind": "tba",
+      "type": "Campus programme",
+      "title": "To be announced",
+      "meta": "Location to be announced",
+      "mode": "offline"
+    }
+  ],
   "past": [
     {
       "id": "bni-global-convention",
